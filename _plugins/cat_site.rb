@@ -37,7 +37,7 @@ module WooaCatSite
       path = File.join(site.source, "_rawdata/#{file}.json")
       return [] unless File.exist?(path)
 
-      lots = WooaCat.lot_index(site.source, "_rawdata/#{file}_raw.json")
+      lots = WooaCat.lot_index(site.source, "_lot/#{file}.json")
       silver = file == 'silverzone'
       JSON.parse(File.read(path, encoding: 'utf-8')).reject { |r| r['slug'].to_s.empty? }.map do |r|
         cats = if silver
